@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chatbot
 
-## Getting Started
+A production-ready chatbot built with **React** (frontend), **Flask** (backend), **Groq LLaMA** (AI), and **MongoDB** (storage).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Real-time chat with LLaMA 3.3 70B via Groq API
+- Conversation history context (last 10 exchanges)
+- MongoDB storage for all conversations
+- Clean dark-theme UI with typing animation, timestamps, clear chat
+
+## Project Structure
+
+```
+chatbot/
+├── backend/
+│   ├── app.py            # Flask API server
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── App.js        # React chat UI
+│   │   └── App.css       # Styles
+│   └── package.json
+├── .env.example          # Environment variable template (copy to .env)
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Clone & configure environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone <repo-url>
+cd chatbot
+cp .env.example .env    # Windows: copy .env.example .env
+```
 
-## Learn More
+Edit `.env` and fill in your values:
 
-To learn more about Next.js, take a look at the following resources:
+```
+GROQ_API_KEY=your_groq_api_key        # https://console.groq.com/keys  (free)
+MONGODB_URI=your_mongodb_uri           # https://mongodb.com/atlas
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Backend
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # Mac/Linux
+pip install -r requirements.txt
+python app.py
+```
 
-## Deploy on Vercel
+Runs on: `http://localhost:5000`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Frontend
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Runs on: `http://localhost:3000`
+
+## API Endpoints
+
+| Method | Endpoint  | Description              |
+|--------|-----------|--------------------------|
+| POST   | `/chat`   | Send message, get reply  |
+| GET    | `/health` | Server + DB health check |
+
+### POST `/chat` — Request Body
+
+```json
+{
+  "message": "Hello!",
+  "session_id": "user_session_id",
+  "history": [{ "user": "Hi", "bot": "Hello!" }]
+}
+```
+
+## Environment Variables
+
+| Variable       | Description                        |
+|----------------|------------------------------------|
+| `GROQ_API_KEY` | Groq API key (free tier available) |
+| `MONGODB_URI`  | MongoDB Atlas connection string    |
+
+## Setup
+
+### Backend
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate  # Windows
+pip install -r requirements.txt
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+```
+
+## Run
+
+### Backend
+```bash
+cd backend
+set OPENAI_API_KEY=your_key
+set MONGODB_URI=your_uri
+python app.py
+```
+
+### Frontend
+```bash
+cd frontend
+npm start
+```
+
+## Endpoints
+
+- POST /chat - Send message, get AI reply
+- GET /health - Health check
