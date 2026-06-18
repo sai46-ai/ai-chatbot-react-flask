@@ -82,13 +82,6 @@ Runs on: `http://localhost:3000`
 }
 ```
 
-## Environment Variables
-
-| Variable       | Description                        |
-|----------------|------------------------------------|
-| `GROQ_API_KEY` | Groq API key (free tier available) |
-| `MONGODB_URI`  | MongoDB Atlas connection string    |
-
 ## Setup
 
 ### Backend
